@@ -1,0 +1,237 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# ── API PROXY ────────────────────────────────────────────────────────────
+[[redirects]]
+  from   = "/api"
+  to     = "/.netlify/functions/api"
+  status = 200
+
+# ── CLEAN URLS (remove .html for all pages) ──────────────────────────────
+[[redirects]]
+  from   = "/tools"
+  to     = "/tools.html"
+  status = 200
+
+[[redirects]]
+  from   = "/blog"
+  to     = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from   = "/about"
+  to     = "/about.html"
+  status = 200
+
+[[redirects]]
+  from   = "/contact"
+  to     = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from   = "/privacy"
+  to     = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from   = "/terms"
+  to     = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from   = "/chicago-citation-generator"
+  to     = "/chicago-citation-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/apa-citation-generator"
+  to     = "/apa-citation-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/mla-citation-generator"
+  to     = "/mla-citation-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/footnote-formatter"
+  to     = "/footnote-formatter.html"
+  status = 200
+
+[[redirects]]
+  from   = "/bibliography-builder"
+  to     = "/bibliography-builder.html"
+  status = 200
+
+[[redirects]]
+  from   = "/thesis-statement-generator"
+  to     = "/thesis-statement-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/research-question-generator"
+  to     = "/research-question-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/literature-review-writer"
+  to     = "/literature-review-writer.html"
+  status = 200
+
+[[redirects]]
+  from   = "/abstract-generator"
+  to     = "/abstract-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/research-proposal-builder"
+  to     = "/research-proposal-builder.html"
+  status = 200
+
+[[redirects]]
+  from   = "/dissertation-chapter-planner"
+  to     = "/dissertation-chapter-planner.html"
+  status = 200
+
+[[redirects]]
+  from   = "/critical-analysis-tool"
+  to     = "/critical-analysis-tool.html"
+  status = 200
+
+[[redirects]]
+  from   = "/research-summary-generator"
+  to     = "/research-summary-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/academic-paraphrasing"
+  to     = "/academic-paraphrasing.html"
+  status = 200
+
+[[redirects]]
+  from   = "/plagiarism-rewriter"
+  to     = "/plagiarism-rewriter.html"
+  status = 200
+
+[[redirects]]
+  from   = "/academic-email-writer"
+  to     = "/academic-email-writer.html"
+  status = 200
+
+[[redirects]]
+  from   = "/essay-outline-generator"
+  to     = "/essay-outline-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/academic-vocabulary-enhancer"
+  to     = "/academic-vocabulary-enhancer.html"
+  status = 200
+
+[[redirects]]
+  from   = "/peer-review-assistant"
+  to     = "/peer-review-assistant.html"
+  status = 200
+
+[[redirects]]
+  from   = "/legal-case-brief"
+  to     = "/legal-case-brief.html"
+  status = 200
+
+[[redirects]]
+  from   = "/legal-case-analyzer"
+  to     = "/legal-case-analyzer.html"
+  status = 200
+
+[[redirects]]
+  from   = "/legal-memorandum-writer"
+  to     = "/legal-memorandum-writer.html"
+  status = 200
+
+[[redirects]]
+  from   = "/case-study-analyzer"
+  to     = "/case-study-analyzer.html"
+  status = 200
+
+[[redirects]]
+  from   = "/lesson-plan-generator"
+  to     = "/lesson-plan-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/rubric-builder"
+  to     = "/rubric-builder.html"
+  status = 200
+
+[[redirects]]
+  from   = "/study-plan-creator"
+  to     = "/study-plan-creator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/student-feedback-generator"
+  to     = "/student-feedback-generator.html"
+  status = 200
+
+[[redirects]]
+  from   = "/exam-question-generator"
+  to     = "/exam-question-generator.html"
+  status = 200
+
+# Blog articles
+[[redirects]]
+  from   = "/blog/chicago-citation-guide-2025"
+  to     = "/blog/chicago-citation-guide-2025.html"
+  status = 200
+
+[[redirects]]
+  from   = "/blog/apa-vs-mla-vs-chicago"
+  to     = "/blog/apa-vs-mla-vs-chicago.html"
+  status = 200
+
+[[redirects]]
+  from   = "/blog/irac-method-complete-guide"
+  to     = "/blog/irac-method-complete-guide.html"
+  status = 200
+
+[[redirects]]
+  from   = "/blog/how-to-write-literature-review"
+  to     = "/blog/how-to-write-literature-review.html"
+  status = 200
+
+[[redirects]]
+  from   = "/blog/thesis-statement-guide"
+  to     = "/blog/thesis-statement-guide.html"
+  status = 200
+
+[[redirects]]
+  from   = "/blog/best-free-ai-tools-students-2025"
+  to     = "/blog/best-free-ai-tools-students-2025.html"
+  status = 200
+
+# 404 fallback — must be last
+[[redirects]]
+  from   = "/*"
+  to     = "/404.html"
+  status = 404
+
+# ── SECURITY HEADERS ────────────────────────────────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=()"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# Content Security Policy — prevents XSS
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://proscholerstools.com https://pagead2.googlesyndication.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com;"
